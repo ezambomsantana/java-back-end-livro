@@ -2,6 +2,7 @@ package com.santana.java.back.end.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -36,11 +37,11 @@ public class UserController {
 	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public UserDTO newUser(@RequestBody UserDTO userDTO) {		
+	public UserDTO newUser(@RequestBody @Valid UserDTO userDTO) {		
 	    return userService.save(userDTO);
 	}
 
-	@PostMapping("/{id}")
+	@PatchMapping("/{id}")
 	public UserDTO editUser(@PathVariable Long id,
 							@RequestBody UserDTO userDTO) {
 		return userService.editUser(id, userDTO);
