@@ -5,9 +5,9 @@ import java.util.List;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import com.santana.java.back.end.dto.ProductDTO;
@@ -18,9 +18,8 @@ import com.santana.java.back.end.service.ProductService;
 @RequestMapping("/product")
 @RequiredArgsConstructor
 public class ProductController {
-	
-	@Autowired
-	private ProductService productService;
+
+	private final ProductService productService;
 		
 	@GetMapping
 	public List<ProductDTO> getProducts() {		
@@ -43,8 +42,9 @@ public class ProductController {
 	}
 		
 	@DeleteMapping("/{id}")
-	public ProductDTO delete(@PathVariable Long id) throws ProductNotFoundException {
-	    return productService.delete(id);
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Long id) throws ProductNotFoundException {
+	    productService.delete(id);
 	}
 
 	@GetMapping("/pageable")

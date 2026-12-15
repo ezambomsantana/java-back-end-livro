@@ -51,12 +51,11 @@ public class ProductService {
 		return DTOConverter.convert(product);
 	}
 	
-	public ProductDTO delete(long id) throws ProductNotFoundException {
-		Optional<Product> Product = productRepository.findById(id);
-		if (Product.isPresent()) {
-			productRepository.delete(Product.get());
+	public void delete(long id) throws ProductNotFoundException {
+		Optional<Product> product = productRepository.findById(id);
+		if (product.isPresent()) {
+			productRepository.delete(product.get());
 		}
-		throw new ProductNotFoundException();
 	}
 
 	public ProductDTO editProduct(long id, ProductDTO dto) {

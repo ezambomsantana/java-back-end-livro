@@ -27,7 +27,9 @@ public class Product {
 	private String productIdentifier;
 	
 	private String nome;
-		
+
+	private String descricao;
+
 	private Float preco;
 	
 	@ManyToOne
@@ -38,6 +40,7 @@ public class Product {
 		Product product = new Product();
 		product.setNome(productDTO.getNome());
 		product.setPreco(productDTO.getPreco());
+		product.setDescricao(productDTO.getDescricao());
 		product.setProductIdentifier(productDTO.getProductIdentifier());
 		if (productDTO.getCategory() != null) {
 			product.setCategory(Category.convert(productDTO.getCategory()));

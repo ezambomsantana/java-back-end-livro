@@ -3,6 +3,7 @@ package com.santana.java.back.end.controller;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -39,11 +40,11 @@ public class 	ShopController {
 	    return shopService.findById(id);
 	}
 	
-	@PostMapping("/shopping/")
+	@PostMapping("/shopping")
 	@ResponseStatus(HttpStatus.CREATED)
 	public ShopDTO newShop(
 			@RequestHeader(name = "key", required=true) String key,
-			@RequestBody ShopDTO shopDTO) {		
+			@Valid @RequestBody ShopDTO shopDTO) {
 	    return shopService.save(shopDTO, key);
 	}
 	

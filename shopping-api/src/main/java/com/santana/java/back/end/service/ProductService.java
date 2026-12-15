@@ -11,7 +11,7 @@ import reactor.core.publisher.Mono;
 @Service
 public class ProductService {
 	
-	@Value("${PRODUCT_API_URL:http://localhost:54880}")
+	@Value("${PRODUCT_API_URL:http://localhost:8081}")
 	private String productApiURL;
 	
 	public ProductDTO getProductByIdentifier(String productIdentifier) {

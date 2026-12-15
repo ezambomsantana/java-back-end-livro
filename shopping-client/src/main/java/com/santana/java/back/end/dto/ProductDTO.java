@@ -18,6 +18,8 @@ public class ProductDTO {
 	private String productIdentifier;
     @NotBlank
 	private String nome;
+	@NotBlank
+	private String descricao;
     @NotNull
     private Float preco;
     @NotNull
