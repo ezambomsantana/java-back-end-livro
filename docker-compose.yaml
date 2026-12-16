@@ -1,5 +1,3 @@
-version: "3.5"
-
 services:
   postgres:
     image: postgres:latest
@@ -54,4 +52,6 @@ services:
       USER_API_URL: http://user:8080
       SHOPPING_API_URL: http://shopping:8082
     depends_on:
-      - postgres
+      - user
+      - product
+      - shopping
