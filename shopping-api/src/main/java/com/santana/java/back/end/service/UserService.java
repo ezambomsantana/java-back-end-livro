@@ -13,15 +13,17 @@ public class UserService {
 
 	@Value("${USER_API_URL:http://localhost:8080}")
 	private String userApiURL;
-	
-	public UserDTO getUserByCpf(String cpf, String key) {
+
+	public UserDTO getUserByCpf(String cpf, String token) {
 		try {
 			WebClient webClient = WebClient.builder()
 					.baseUrl(userApiURL)
+					.defaultHeader("Authorization",
+						"Bearer " + token)
 					.build();
 
 			Mono<UserDTO> user = webClient.get()
-					.uri("/user/" + cpf + "/cpf?key="+key)
+					.uri("/user/" + cpf + "/cpf")
 					.retrieve()
 					.bodyToMono(UserDTO.class);
 

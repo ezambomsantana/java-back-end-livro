@@ -24,21 +24,24 @@ public class UserController {
 	public Page<UserDTO> getUsersPage(Pageable pageable) {
 		return userService.getAllPage(pageable);
 	}
-		
+
 	@GetMapping
-	public List<UserDTO> getUsers() {		
+	public List<UserDTO> getUsers() {
 		return userService.getAll();
 	}
-	
+
 	@GetMapping("/{id}")
 	public UserDTO findById(@PathVariable Long id) {
-	    return userService.findById(id);
+		return userService.findById(id);
 	}
-	
+
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public UserDTO newUser(@RequestBody @Valid UserDTO userDTO) {		
-	    return userService.save(userDTO);
+	public UserDTO newUser(@RequestBody @Valid UserDTO userDTO,
+			@RequestParam(name = "password") String password,
+			@RequestParam(name = "role", required = false,
+					defaultValue = "USER") String role) {
+		return userService.save(userDTO, password, role);
 	}
 
 	@PatchMapping("/{id}")
@@ -46,24 +49,22 @@ public class UserController {
 							@RequestBody UserDTO userDTO) {
 		return userService.editUser(id, userDTO);
 	}
-	
+
 	@GetMapping("/{cpf}/cpf")
-	public UserDTO findByCpf(
-			@RequestParam(name="key") String key,
-			@PathVariable String cpf) {
-	    return userService.findByCpf(cpf, key);
+	public UserDTO findByCpf(@PathVariable String cpf) {
+		return userService.findByCpf(cpf);
 	}
-	
+
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable Long id) throws UserNotFoundException {
 		userService.delete(id);
 	}
-	
+
 	@GetMapping("/search")
 	public List<UserDTO> queryByName(
 			@RequestParam(name="nome", required = true) String nome) {
 		return userService.queryByName(nome);
 	}
-	
+
 }

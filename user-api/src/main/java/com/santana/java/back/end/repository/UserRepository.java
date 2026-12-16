@@ -9,8 +9,8 @@ import com.santana.java.back.end.model.User;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-	
-	User findByCpfAndKey(String cpf, String key);
+
+	User findByCpf(String cpf);
 
 	List<User> queryByNomeLike(String name);
 

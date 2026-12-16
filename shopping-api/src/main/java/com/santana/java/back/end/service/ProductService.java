@@ -10,15 +10,18 @@ import reactor.core.publisher.Mono;
 
 @Service
 public class ProductService {
-	
+
 	@Value("${PRODUCT_API_URL:http://localhost:8081}")
 	private String productApiURL;
-	
-	public ProductDTO getProductByIdentifier(String productIdentifier) {
+
+	public ProductDTO getProductByIdentifier(
+			String productIdentifier, String token) {
 
 		try {
 			WebClient webClient = WebClient.builder()
 					.baseUrl(productApiURL)
+					.defaultHeader("Authorization",
+						"Bearer " + token)
 					.build();
 
 			Mono<ProductDTO> product = webClient.get()
