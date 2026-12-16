@@ -11,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +20,14 @@ import java.util.Optional;
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTest {
 
-
     @InjectMocks
     private UserService userService;
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
     @Test
     public void testListAllUsers() {
@@ -43,10 +46,12 @@ public class UserServiceTest {
         User userDB = getUser(1, "User Name", "123");
         UserDTO userDTO = DTOConverter.convert(userDB);
 
+        Mockito.when(passwordEncoder.encode(Mockito.any()))
+                .thenReturn("encoded-password");
         Mockito.when(userRepository.save(Mockito.any()))
                 .thenReturn(userDB);
 
-        UserDTO user = userService.save(userDTO);
+        UserDTO user = userService.save(userDTO, "123456", "USER");
         Assertions.assertEquals("User Name", user.getNome());
         Assertions.assertEquals("123", user.getCpf());
     }
@@ -59,7 +64,6 @@ public class UserServiceTest {
                 .thenReturn(Optional.of(userDB));
         Mockito.when(userRepository.save(Mockito.any()))
                 .thenReturn(userDB);
-
 
         UserDTO userDTO = DTOConverter.convert(userDB);
         userDTO.setEndereco("Novo endereco");
@@ -79,6 +83,5 @@ public class UserServiceTest {
         user.setTelefone("5432");
         return user;
     }
-
 
 }

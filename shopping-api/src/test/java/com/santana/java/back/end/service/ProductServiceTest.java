@@ -1,6 +1,6 @@
 package com.santana.java.back.end.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.santana.java.back.end.dto.ProductDTO;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -41,7 +41,8 @@ public class ProductServiceTest {
                 .setBody(objectMapper.writeValueAsString(productDTO))
                 .addHeader("Content-Type", "application/json"));
 
-        productDTO = productService.getProductByIdentifier("prod-identifier");
+        productDTO = productService.getProductByIdentifier(
+                "prod-identifier", "test-token");
 
         Assertions.assertEquals(1000F, productDTO.getPreco());
         Assertions.assertEquals("prod-identifier", productDTO.getProductIdentifier());

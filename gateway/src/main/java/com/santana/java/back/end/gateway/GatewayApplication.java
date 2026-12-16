@@ -27,6 +27,8 @@ public class GatewayApplication {
 	@Bean
 	public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
 		return builder.routes()
+				.route("auth_route", r -> r.path("/auth/**")
+						.uri(userApiURL))
 				.route("user_route", r -> r.path("/user/**")
 						.uri(userApiURL))
 				.route("product_route", r -> r.path("/product/**")
@@ -34,7 +36,6 @@ public class GatewayApplication {
 				.route("shopping_route", r -> r.path("/shopping/**")
 						.uri(shoppingApiURL))
 				.build();
-
 	}
 
 }

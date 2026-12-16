@@ -48,14 +48,14 @@ public class ShopServiceTest {
         productDTO.setProductIdentifier("123");
         productDTO.setPreco(100F);
 
-        Mockito.when(userService.getUserByCpf("123", "123"))
+        Mockito.when(userService.getUserByCpf("123", "test-token"))
                 .thenReturn(new UserDTO());
-        Mockito.when(productService.getProductByIdentifier("123"))
+        Mockito.when(productService.getProductByIdentifier("123", "test-token"))
                 .thenReturn(productDTO);
         Mockito.when(shopRepository.save(Mockito.any()))
                 .thenReturn(Shop.convert(shopDTO));
 
-        shopDTO = shopService.save(shopDTO, "123");
+        shopDTO = shopService.save(shopDTO, "test-token");
         Assertions.assertEquals(100F, shopDTO.getTotal());
         Assertions.assertEquals(1, shopDTO.getItems().size());
         Mockito.verify(shopRepository, Mockito.times(1)).save(Mockito.any());

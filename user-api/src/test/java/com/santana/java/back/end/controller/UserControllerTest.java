@@ -52,10 +52,9 @@ public class UserControllerTest {
 
         String resp = result.getResponse().getContentAsString();
         Assertions.assertEquals("[{\"nome\":\"Nome 1\"," +
-                "\"cpf\":\"123\",\"endereco\":\"endereco\",\"key\":null," +
+                "\"cpf\":\"123\",\"endereco\":\"endereco\"," +
                 "\"email\":null,\"telefone\":\"5432\",\"dataCadastro\":null}]"
                 , resp);
     }
-
 
 }
