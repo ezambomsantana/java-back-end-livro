@@ -10,8 +10,10 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import com.santana.java.back.end.dto.RecommendationDTO;
 import com.santana.java.back.end.dto.ShopDTO;
 import com.santana.java.back.end.dto.ShopReportDTO;
+import com.santana.java.back.end.service.RecommendationService;
 import com.santana.java.back.end.service.ShopService;
 
 @RestController
@@ -19,6 +21,7 @@ import com.santana.java.back.end.service.ShopService;
 public class ShopController {
 
 	private final ShopService shopService;
+	private final RecommendationService recommendationService;
 
 	@GetMapping("/shopping")
 	public List<ShopDTO> getShops() {
@@ -57,6 +60,20 @@ public class ShopController {
 				@DateTimeFormat(pattern = "dd/MM/yyyy") LocalDate dataFim,
 			@RequestParam(name = "valorMinimo", required=false) Float valorMinimo) {
 		return shopService.getShopsByFilter(dataInicio, dataFim, valorMinimo);
+	}
+
+	@GetMapping("/shopping/recommendations/{userIdentifier}")
+	public String getRecommendations(
+			@PathVariable String userIdentifier) {
+		return recommendationService
+			.getRecommendations(userIdentifier);
+	}
+
+	@GetMapping("/shopping/recommendations/{userIdentifier}/structured")
+	public List<RecommendationDTO> getStructuredRecommendations(
+			@PathVariable String userIdentifier) {
+		return recommendationService
+			.getStructuredRecommendations(userIdentifier);
 	}
 
 	@GetMapping("/shopping/report")
